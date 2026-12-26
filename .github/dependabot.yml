@@ -15,3 +15,7 @@ updates:
     groups:
       gems:
         patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /.github/browser-tests
+    schedule:
+      interval: monthly

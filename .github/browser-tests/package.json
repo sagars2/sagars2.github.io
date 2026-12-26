@@ -1,0 +1,11 @@
+{
+  "name": "site-browser-tests",
+  "private": true,
+  "description": "Browser tests for the built site. Run from this folder: npm ci && npx playwright install && npm test",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

@@ -27,3 +27,8 @@ _site/
 .jekyll-cache/
 
 *.mp4
+
+# Browser tests: keep their lockfile, ignore their output
+!/.github/browser-tests/package-lock.json
+/.github/browser-tests/playwright-report/
+/.github/browser-tests/test-results/
