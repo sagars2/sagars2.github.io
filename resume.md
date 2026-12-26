@@ -8,7 +8,9 @@ key: page-resume
 
 <h1 class="page-title">Resume</h1>
 
-<object data="/Sagar-Sachdev-Resume.pdf" type="application/pdf" style="width: 100%; height: 85vh; border: none;">
+<p class="resume-actions"><a class="button button--primary button--rounded" href="/Sagar-Sachdev-Resume.pdf" target="_blank" rel="noopener">Open PDF</a></p>
+
+<object class="resume-pdf" data="/Sagar-Sachdev-Resume.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" type="application/pdf" aria-label="Resume of Sagar Sachdev (PDF)">
   <p>Your browser can't display embedded PDFs.
-  <a href="/Sagar-Sachdev-Resume.pdf" target="_blank">Open the resume in a new tab</a> instead.</p>
+  <a href="/Sagar-Sachdev-Resume.pdf" target="_blank" rel="noopener">Open the resume in a new tab</a> instead.</p>
 </object>
