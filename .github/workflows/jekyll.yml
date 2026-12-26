@@ -1,67 +1,95 @@
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
-
-# Sample workflow for building and deploying a Jekyll site to GitHub Pages
+# Build and test the site on every push and pull request; deploy to GitHub Pages
+# from master only when the checks pass, then confirm the live site updated.
 name: Deploy Jekyll site to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["master"]
-
-  # Allows you to run this workflow manually from the Actions tab
+  pull_request:
   workflow_dispatch:
+  schedule:
+    # Weekly build (no deploy) so runner or dependency breakage shows up early.
+    - cron: "17 15 * * 1"
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
-  # Build job
   build:
-    runs-on: ubuntu-24.04 # pinned setup-ruby does not support ubuntu-26.04
+    name: Build and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v6.0.2
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@4c56a21280b36d862b5fc31348f463d60bdc55d5 # v1.301.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ruby-version: '3.1' # Not needed with a .ruby-version file
-          bundler-cache: true # runs 'bundle install' and caches installed gems automatically
-          cache-version: 0 # Increment this number if you need to re-download cached gems
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v6.0.0
+          persist-credentials: false
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
+        with:
+          ruby-version: "3.1"
+          bundler-cache: true # installs exactly what Gemfile.lock specifies
       - name: Build with Jekyll
-        # Outputs to the './_site' directory by default
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        run: bundle exec jekyll build --strict_front_matter
         env:
           JEKYLL_ENV: production
-      - name: Upload artifact
-        # Automatically uploads an artifact from the './_site' directory by default
-        uses: actions/upload-pages-artifact@v5.0.0
+      - name: Record the commit in the build
+        run: echo "$GITHUB_SHA" > _site/version.txt
+      - name: Test the checks themselves
+        run: python3 .github/scripts/test_check_site.py
+      - name: Check links, alt text, scripts, metadata and images
+        run: python3 .github/scripts/check_site.py _site
+      - name: Upload site
+        if: github.ref == 'refs/heads/master' && github.event_name != 'schedule' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
 
-  # Deployment job
   deploy:
+    name: Deploy
+    if: github.ref == 'refs/heads/master' && github.event_name != 'schedule' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    # One deployment at a time; never cancel one that is already running.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5.0.0
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify:
+    name: Verify live site
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - name: Wait for this commit to be live, then check every page
+        env:
+          SITE: https://sagars2.github.io
+        run: |
+          for attempt in $(seq 30); do
+            live=$(curl -s --max-time 10 "$SITE/version.txt?run=$GITHUB_RUN_ID-$attempt" || true)
+            [ "$live" = "$GITHUB_SHA" ] && break
+            sleep 10
+          done
+          if [ "$live" != "$GITHUB_SHA" ]; then
+            echo "::error::The live site is not serving $GITHUB_SHA"
+            exit 1
+          fi
+          failed=0
+          for path in / /research.html /resume.html /class_projects.html \
+                      /work_experience.html /music.html /Sagar-Sachdev-Resume.pdf \
+                      /assets/css/main.css /assets/search.js; do
+            code=$(curl -s -o /dev/null --max-time 20 --retry 3 -w '%{http_code}' "$SITE$path" || true)
+            echo "$code $path"
+            [ "$code" = 200 ] || failed=1
+          done
+          exit $failed
