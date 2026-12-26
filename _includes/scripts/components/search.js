@@ -28,7 +28,7 @@
         search.onShow && search.onShow();
         useDefaultSearchBox && $searchInput[0] && $searchInput[0].focus();
       } else {
-        search.onShow && search.onHide();
+        search.onHide && search.onHide();
         useDefaultSearchBox && $searchInput[0] && $searchInput[0].blur();
         setTimeout(function() {
           useDefaultSearchBox && ($searchInput.val(''), $searchBox.removeClass('not-empty'));
@@ -47,6 +47,18 @@
         modalVisible || searchModal.show();
       }
     });
+
+    // Cmd+F (Mac) / Ctrl+F (elsewhere) opens the site search. Pressing it again
+    // while the panel is open falls through to the browser's own find.
+    var isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+    window.addEventListener('keydown', function(e) {
+      var modifier = isMac ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey;
+      if (modifier && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'f' && !modalVisible) {
+        e.preventDefault();
+        searchModal.show();
+      }
+    });
+    $('.js-search-shortcut').text(isMac ? '⌘F' : 'Ctrl+F');
 
     if (useDefaultSearchBox) {
       $searchBox = $('.js-search-box');

@@ -844,3 +844,37 @@ $d-accent-hover:  #86c0ff;
 }
 
 /* end custom scss snippet */
+
+// Site search: full-text results and the highlight on the matched block.
+.search__hint {
+  margin: 0;
+  font-size: .8rem;
+  opacity: .7;
+  @media (hover: none) { display: none; }
+}
+
+.search-result__item > a.button {
+  display: block;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.5 !important; // the theme's .button forces 1
+}
+
+.search-result__item mark {
+  padding: 0 .1em;
+  color: #111;
+  background-color: #ffd54a;
+  border-radius: 2px;
+}
+
+.search-result__more { margin: .25rem .75rem; opacity: .6; }
+
+.search-hit {
+  border-radius: 4px;
+  animation: search-hit 2.5s ease-out;
+}
+
+@keyframes search-hit {
+  0%, 50% { background-color: rgba(255, 213, 74, .35); }
+  100% { background-color: transparent; }
+}
