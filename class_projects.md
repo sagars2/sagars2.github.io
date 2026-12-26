@@ -1,13 +1,8 @@
 ---
 layout: article
-titles:
-  # @start locale config
-  en      : &EN       
-  en-GB   : *EN
-  en-US   : *EN
-  en-CA   : *EN
-  en-AU   : *EN
-  # @end locale config
+title: Class Projects
+show_title: false
+description: "Course projects by Sagar Sachdev at Carnegie Mellon and UIUC in machine learning, multi-agent planning, SLAM, computer vision, mechatronics and mechanical design."
 key: page-home
 ---
 <h1 class="page-title">Graduate Course Projects</h1>
@@ -18,7 +13,7 @@ key: page-home
     <div class="card">
       <div class="card image--md">
         <div class="card__image">
-          <img class="image" src="/assets/images/class_projects/art.jpg"/>
+          <img class="image" src="/assets/images/class_projects/art.jpg" alt="Landscape painting of a waterfall with figures and carts in the foreground"/>
         </div>
       </div>
       </div>
@@ -41,7 +36,7 @@ key: page-home
     <div class="card">
       <div class="card image--md">
         <div class="card__image">
-          <img class="image" src="/assets/images/class_projects/multi_agent_planning.png"/>
+          <img class="image" src="/assets/images/class_projects/multi_agent_planning.png" alt="Drone flying above an uncrewed surface vessel at sea"/>
         </div>
       </div>
       </div>
@@ -67,7 +62,7 @@ key: page-home
     <div class="card card--clickable">
       <div class="card image--md">
         <div class="card__image">
-          <img class="image" src="/assets/images/class_projects/localization_and_mapping.png"/>
+          <img class="image" src="/assets/images/class_projects/localization_and_mapping.png" alt="3D reconstruction of a living room"/>
         </div>
       </div>
     </div>
@@ -90,7 +85,7 @@ key: page-home
     <div class="card">
       <div class="card image--md">
         <div class="card__image">
-          <img class="image" src="/assets/images/class_projects/computer_vision.png"/>
+          <img class="image" src="/assets/images/class_projects/computer_vision.png" alt="Color-coded surface normal map of a face"/>
         </div>
       </div>
   </div>
@@ -116,7 +111,7 @@ key: page-home
     <div class="card">
       <div class="card image--md">
         <div class="card__image">
-          <img class="image" src="/assets/images/class_projects/piston.png"/>
+          <img class="image" src="/assets/images/class_projects/piston.png" alt="CAD rendering of a piston and connecting rod"/>
         </div>
       </div>
   </div>
@@ -140,7 +135,7 @@ key: page-home
     <div class="card">
       <div class="card image--md">
         <div class="card__image">
-          <img class="image" src="/assets/images/class_projects/stirling_engine.jpeg"/>
+          <img class="image" src="/assets/images/class_projects/stirling_engine.jpeg" alt="Miniature Stirling engine built from a tin can"/>
         </div>
       </div>
   </div>
@@ -163,7 +158,7 @@ key: page-home
     <div class="card">
       <div class="card image--md">
         <div class="card__image">
-          <img class="image" src="/assets/images/class_projects/segbot.png"/>
+          <img class="image" src="/assets/images/class_projects/segbot.png" alt="Two-wheeled self-balancing robot with ultrasonic sensors on a desk"/>
         </div>
       </div>
   </div>

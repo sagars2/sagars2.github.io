@@ -1,13 +1,8 @@
 ---
 layout: article
-titles:
-  # @start locale config
-  en      : &EN       
-  en-GB   : *EN
-  en-US   : *EN
-  en-CA   : *EN
-  en-AU   : *EN
-  # @end locale config
+title: Music
+show_title: false
+description: "Artists Sagar Sachdev has seen live: house, electronic and everything in between."
 key: page-music
 ---
 

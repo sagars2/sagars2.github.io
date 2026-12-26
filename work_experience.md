@@ -1,13 +1,8 @@
 ---
 layout: article
-titles:
-  # @start locale config
-  en      : &EN       
-  en-GB   : *EN
-  en-US   : *EN
-  en-CA   : *EN
-  en-AU   : *EN
-  # @end locale config
+title: Work Experience
+show_title: false
+description: "Work experience of Sagar Sachdev: Forward Deployed Robotics Engineer at FieldAI, previously Robotics Deployment Engineer at Path Robotics."
 key: page-home
 # mode: immersive
 ---
@@ -36,8 +31,8 @@ key: page-home
 ### Multi Arm Robot Deployment
 
 <div style="display: flex; gap: 10px; margin-bottom: 20px;">
-  <img src="/assets/images/work_experience/creationofadam.png" style="width:50%">
-  <img src="/assets/images/work_experience/creationofrobots.png" style="width:50%">
+  <img src="/assets/images/work_experience/creationofadam.jpg" alt="Michelangelo's The Creation of Adam" style="width:50%">
+  <img src="/assets/images/work_experience/creationofrobots.jpg" alt="Two welding robot arms touching torch tips, posed like The Creation of Adam" style="width:50%">
 </div>
 
 
@@ -53,12 +48,12 @@ key: page-home
 Raw Segment Anything Model (SAM) Results + LightGlue Output:
 
 <div style="display: flex; gap: 10px; margin-bottom: 20px;">
-  <img src="/assets/images/work_experience/lightgluepipeline2.png" style="width:100%">
+  <img src="/assets/images/work_experience/lightgluepipeline2.png" alt="LightGlue feature matches between raw SAM segmentation masks of a robot cell" style="width:100%">
 </div>
 
 Final Processed Results + LightGlue Output:
 <div style="display: flex; gap: 10px; margin-bottom: 20px;">
-  <img src="/assets/images/work_experience/lightgluepipeline1.png" style="width:100%">
+  <img src="/assets/images/work_experience/lightgluepipeline1.png" alt="LightGlue feature matches between processed edge images of a robot cell" style="width:100%">
 </div>
 
 First multi-robot system deployment:

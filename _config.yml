@@ -21,6 +21,7 @@ highlight_theme: default # "default" (default), "tomorrow", "tomorrow-night", "t
 url     : "https://sagars2.github.io" # the base hostname & protocol for your site e.g. https://www.someone.com
 baseurl : "" # does not include hostname; empty because this user site is served at the domain root (matches the CI build)
 title   : Sagar Sachdev
+tagline : Forward Deployed Robotics Engineer
 description: > # this means to ignore newlines until "Language & timezone"
   Forward Deployed Robotics Engineer at Field AI | Former Graduate Researcher at the AirLab at Carnegie Mellon University | MS in Mechanical Engineering (Robotics) Graduate from Carnegie Mellon University
 
@@ -104,7 +105,7 @@ chart: # false (default), true
 
 ## => Sources
 ##############################
-sources: # bootcdn (default), unpkg
+sources: unpkg # bootcdn (theme default) is tied to the 2024 polyfill.io attack; do not use
 
 
 ## => Sharing

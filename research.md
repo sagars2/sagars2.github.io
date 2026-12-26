@@ -1,13 +1,8 @@
 ---
 layout: article
-titles:
-  # @start locale config
-  en      : &EN       
-  en-GB   : *EN
-  en-US   : *EN
-  en-CA   : *EN
-  en-AU   : *EN
-  # @end locale config
+title: Research
+show_title: false
+description: "Robotics research by Sagar Sachdev: time-optimal UAV path planning at the CMU AirLab, e-waste disassembly at the Biorobotics Lab, and wind energy and radiative cooling at UIUC."
 key: page-home
 # mode: immersive
 ---
@@ -21,7 +16,7 @@ key: page-home
     <div class="card"> <!-- Adjust the width as needed -->
       <div class="card image--md">
         <div class="card__image">
-          <img class="image" src="/assets/images/research/drone.png">
+          <img class="image" src="/assets/images/research/drone.png" alt="Candidate flight paths for a fixed-wing UAV from its start to a ship in uniform wind">
         </div>
       </div>
     </div>
@@ -48,7 +43,7 @@ key: page-home
     <div class="card"> <!-- Adjust the width as needed -->
       <div class="card image--md">
         <div class="card__image">
-          <img class="image" src="/assets/images/research/punch_station.png" style="width: 100%; height: auto;">
+          <img class="image" src="/assets/images/research/punch_station.png" alt="Punch station removing fasteners from a smartphone" style="width: 100%; height: auto;">
         </div>
       </div>
     </div>
@@ -76,7 +71,7 @@ key: page-home
     <div class="card card--clickable">
       <div class="card image--md">
         <div class="card__image">
-          <img class="image" src="/assets/images/research/floatvawt.jpeg"/>
+          <img class="image" src="/assets/images/research/floatvawt.jpeg" alt="Rendering of floating offshore vertical-axis wind turbines"/>
         </div>
       </div>
       </div>
@@ -98,7 +93,7 @@ key: page-home
     <div class="card">
       <div class="card image--md">
         <div class="card__image">
-          <img class="image" src="/assets/images/research/cooling_potentials.png"/>
+          <img class="image" src="/assets/images/research/cooling_potentials.png" alt="Map of the United States shaded by average radiative cooling potential per state"/>
         </div>
       </div>
   </div>

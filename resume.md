@@ -1,13 +1,8 @@
 ---
 layout: article
-titles:
-  # @start locale config
-  en      : &EN       
-  en-GB   : *EN
-  en-US   : *EN
-  en-CA   : *EN
-  en-AU   : *EN
-  # @end locale config
+title: Resume
+show_title: false
+description: "Resume of Sagar Sachdev, Forward Deployed Robotics Engineer at FieldAI."
 key: page-resume
 ---
 
