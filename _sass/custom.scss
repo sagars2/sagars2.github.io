@@ -623,12 +623,10 @@ body {
 // An embedded PDF swallows the wheel, which would stall the page mid-scroll.
 // So the resume is shown at its full height (one US Letter page) and ignores
 // the pointer: the page itself scrolls through it. The "Open PDF" button is the
-// way to select text or follow links. If the resume grows to two pages, change
-// the ratio to 8.5 / 22 or the second page will be cut off.
+// way to select text or follow links. The size is set in resume.md; if the resume
+// grows to two pages, change the ratio there to 8.5 / 22 or page two is cut off.
 .resume-pdf {
   display: block;
-  width: 100%;
-  aspect-ratio: 8.5 / 11;
   border: none;
   pointer-events: none;
 

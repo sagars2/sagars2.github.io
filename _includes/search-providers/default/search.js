@@ -11,7 +11,7 @@ window.Lazyload.js([SOURCES.jquery, PAHTS.search_js], function() {
   var pages = searchData.pages || [], indexPromise = null, lastQuery = '';
 
   function normalizePath(path) {
-    return path.replace(/index\.html$/, '').replace(/\/$/, '') || '/';
+    return path.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '') || '/';
   }
 
   // Role headings and artist cards are made of separate labels, so join those

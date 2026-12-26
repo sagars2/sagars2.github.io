@@ -25,7 +25,7 @@
     }
 
     function normalizePath(path) {
-      return path.replace(/index\.html$/, '').replace(/\/$/, '') || '/';
+      return path.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '') || '/';
     }
 
     // Scrolling rewrites the address bar to whichever section is in view, so a
@@ -190,7 +190,7 @@
     PAGES = PAGES.filter(function (p) { return /\.html$/.test(p.url) || /\/$/.test(p.url); });
 
     function normalize(path) {
-      return path.replace(/index\.html$/, '').replace(/\/$/, '') || '/';
+      return path.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '') || '/';
     }
 
     var startIndex = -1;

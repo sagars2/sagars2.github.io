@@ -27,7 +27,7 @@
         }
       },
       paths: {
-        search_js: '{{ _paths_search_js }}'
+        search_js: '{{ _paths_search_js }}?v={{ site.time | date: '%s' }}'
       }
     };
     window.TEXT_VARIABLES = TEXT_VARIABLES;
