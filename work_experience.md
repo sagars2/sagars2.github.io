@@ -16,6 +16,11 @@ key: page-home
 
 <h2 class="role"><span>Forward Deployed Robotics Engineer | FieldAI</span><span class="role__meta">Feb 2026 - Present</span></h2>
 
+<div style="display: flex; gap: 10px; margin-bottom: 20px;">
+  <img src="/assets/images/work_experience/fieldai_spot_and_wheeled.jpg" alt="Sagar Sachdev kneeling between two FieldAI robots: a Boston Dynamics Spot and a wheeled quadruped" style="width:calc(50% - 5px); aspect-ratio:3/4; object-fit:cover;">
+  <img src="/assets/images/work_experience/fieldai_team.jpg" alt="Sagar Sachdev with six FieldAI teammates in front of a FieldAI banner" style="width:calc(50% - 5px); aspect-ratio:3/4; object-fit:cover;">
+</div>
+
 - **Forward deployed engineer of record** for FieldAI's two largest industrial accounts, supporting **9 customer sites and 20+ [Boston Dynamics Spot](https://bostondynamics.com/products/spot/) robots**
 - Migrated production robots from **ROS 1 to ROS 2** on site, preserving ~25 hours of operator-authored keep-in/keep-out zones
 - Ported the **PTZ object-tracking node from Python to C++**, measuring **3.5x less CPU, 2.9x less memory, and 14x faster startup** at production message rates
